@@ -1,0 +1,28 @@
+name: typograf
+
+services:
+  typograf:
+    image: bizcode.azurecr.io/typograf:latest
+    restart: unless-stopped
+    ports:
+      - "${TYPOGRAF_HTTP_PORT:-8080}:8080"
+    environment:
+      TYPOGRAF_DB_TYPE: ${TYPOGRAF_DB_TYPE:-MSSQL}
+      TYPOGRAF_DB_HOST: ${TYPOGRAF_DB_HOST:?set the database host:port}
+      TYPOGRAF_DB_NAME: ${TYPOGRAF_DB_NAME:?set the company database/schema}
+      TYPOGRAF_DB_USER: ${TYPOGRAF_DB_USER:?set the database user}
+      TYPOGRAF_DB_PASSWORD: ${TYPOGRAF_DB_PASSWORD:?set the database password}
+      TYPOGRAF_API_KEY: ${TYPOGRAF_API_KEY:?set the API key}
+      TYPOGRAF_EMBED_FONTS: ${TYPOGRAF_EMBED_FONTS:-false}
+      TYPOGRAF_RENDER_CONCURRENCY: ${TYPOGRAF_RENDER_CONCURRENCY:-2}
+    volumes:
+      # Windows fonts copied here once (empty = substitutes are used)
+      - ./fonts:/fonts-extra:ro
+      # optional .rpt layout files for databases without RDOC access
+      - ./reports:/reports-extra:ro
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 40s
+      retries: 3

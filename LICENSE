@@ -1,0 +1,22 @@
+Typograf - Proprietary Software License
+
+Copyright (c) 2026 BizCode Sp. z o.o. All rights reserved.
+
+This software and associated documentation files (the "Software") are the
+proprietary property of BizCode Sp. z o.o. ("BizCode").
+
+NOTICE: This repository contains only deployment scripts and configuration
+files. The container image referenced herein is proprietary and distributed
+separately under commercial license.
+
+Permission is hereby granted to licensed customers of BizCode to use the
+deployment scripts in this repository solely for the purpose of installing
+and operating Typograf under the terms of their commercial license agreement.
+
+The following restrictions apply:
+- You may NOT use, copy, modify, or distribute the Software or the associated
+  container image without a valid commercial license from BizCode.
+- You may NOT reverse-engineer, decompile, or disassemble the container image.
+- You may NOT sublicense, sell, or transfer the Software to third parties.
+
+For licensing enquiries, contact info@bizcode.pl.

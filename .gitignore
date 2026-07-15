@@ -1,0 +1,5 @@
+.env
+fonts/*
+reports/*
+!fonts/.gitkeep
+!reports/.gitkeep
